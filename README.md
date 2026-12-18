@@ -1,7 +1,7 @@
 # modiva
 
 Official Python SDK for the [Modiva API](https://modiva.ai) — one typed client
-for 94 social & ads integrations. Auth, retries, pagination, idempotency and the
+for social media, ads and CRM integrations. Auth, retries, pagination, idempotency and the
 full tool surface, already handled.
 
 ```bash
@@ -26,7 +26,27 @@ client = modiva.Modiva(api_key="mk_...")    # or pass it directly
 Override the base URL with `MODIVA_BASE_URL` or `base_url=`. The client also
 accepts `timeout=` (seconds, default 30) and `max_retries=` (default 2).
 
-## Quickstart
+## Discover connected tools without publishing
+
+Set `MODIVA_API_KEY` in your environment and use a key with `social:read` access.
+This example lists available Instagram tools using their MCP names. It does not
+publish anything or print account data.
+
+```python
+import modiva
+
+with modiva.Modiva() as client:
+    for tool in client.tools.list():
+        if tool["integrationSlug"] == "instagram":
+            print(f"{tool['integrationSlug']}__{tool['toolName']}")
+```
+
+If you see `instagram__accounts_get`, you can read the connected profile using
+the [equivalent JSON-RPC request](https://modiva.ai/tools/mcp-request-builder#instagram).
+An empty list can mean that Instagram is not connected or the key cannot access it.
+The [Python SDK guide](https://modiva.ai/sdks/python) covers installation and setup.
+
+## Publishing example
 
 ```python
 import modiva
