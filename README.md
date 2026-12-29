@@ -23,6 +23,7 @@ client = modiva.Modiva()                    # reads MODIVA_API_KEY
 client = modiva.Modiva(api_key="mk_...")    # or pass it directly
 ```
 
+The default API base is `https://modiva.ai/api/sdk`. The client appends `/api/v1`.
 Override the base URL with `MODIVA_BASE_URL` or `base_url=`. The client also
 accepts `timeout=` (seconds, default 30) and `max_retries=` (default 2).
 

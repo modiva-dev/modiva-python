@@ -12,7 +12,7 @@ import httpx
 
 from .exceptions import ConnectionError, error_from_response
 
-DEFAULT_BASE_URL = "https://api.modiva.ai"
+DEFAULT_BASE_URL = "https://modiva.ai/api/sdk"
 API_PREFIX = "/api/v1"
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_MAX_RETRIES = 2

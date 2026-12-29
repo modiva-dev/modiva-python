@@ -15,7 +15,7 @@ import modiva
 from modiva import Modiva
 from modiva.exceptions import NotFoundError
 
-BASE = "https://api.modiva.ai/api/v1"
+BASE = "https://modiva.ai/api/sdk/api/v1"
 
 
 def make_client(**kwargs) -> Modiva:
