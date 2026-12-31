@@ -10,6 +10,27 @@ pip install modiva
 
 Requires Python 3.9+.
 
+## Check search, ad spend and CRM tools without a key
+
+From a checkout of this repository, use Python 3.9 or later. This example uses
+only the standard library and reads public MCP documentation.
+
+```bash
+python3 examples/compare_search_tools.py
+```
+
+[The example](examples/compare_search_tools.py) verifies the names, parameters
+and read access of six reporting operations. Each line contains a source URL.
+Check the [operation catalog in CSV format](https://modiva.ai/mcp-permissions.csv)
+for provider availability. Compare the output with your workspace's `tools/list`
+before querying an account.
+
+To [compare Threads mentions with Google Ads spend](https://modiva.ai/mcp/threads#workflow),
+separate keyword matches from tagged mentions and keep the reporting dates aligned.
+For a [Google Ads, Search Console and HubSpot report](https://modiva.ai/mcp/google-search-console#workflow),
+keep paid costs, organic clicks and potential deal matches in separate columns.
+A matching deal name alone does not establish attribution.
+
 ## Authentication
 
 All requests use a Bearer key. The SDK reads `MODIVA_API_KEY` from the
